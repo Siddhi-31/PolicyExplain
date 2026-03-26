@@ -1,0 +1,1073 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PolicyExplain — Government Schemes Made Simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --saffron: #FF6B00;
+      --saffron-light: #FF8C38;
+      --saffron-pale: #FFF3E8;
+      --green: #138808;
+      --green-light: #1AAE0A;
+      --blue: #000080;
+      --blue-light: #1a1aaa;
+      --cream: #FFFDF7;
+      --sand: #F5EDD8;
+      --dark: #1A1209;
+      --text: #2D2410;
+      --muted: #7A6A50;
+      --border: #E8D9C0;
+      --white: #FFFFFF;
+      --shadow: 0 4px 24px rgba(26,18,9,0.10);
+      --shadow-lg: 0 12px 48px rgba(26,18,9,0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, var(--saffron) 0%, #FF8C38 40%, var(--green) 100%);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 24px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-logo {
+      width: 56px;
+      height: 56px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.3);
+      flex-shrink: 0;
+    }
+
+    .header-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: white;
+      line-height: 1.1;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .header-text p {
+      color: rgba(255,255,255,0.88);
+      font-size: 0.95rem;
+      margin-top: 4px;
+      font-weight: 400;
+    }
+
+    .tricolor-bar {
+      height: 5px;
+      background: linear-gradient(90deg, #FF6B00 33%, #FFFFFF 33%, #FFFFFF 66%, #138808 66%);
+    }
+
+    /* MAIN LAYOUT */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    /* LANGUAGE SELECTOR */
+    .lang-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      background: white;
+      padding: 14px 20px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .lang-bar label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .lang-btn {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text);
+    }
+
+    .lang-btn:hover { border-color: var(--saffron); color: var(--saffron); }
+    .lang-btn.active {
+      background: var(--saffron);
+      border-color: var(--saffron);
+      color: white;
+      font-weight: 600;
+    }
+
+    /* UPLOAD SECTION */
+    .upload-section {
+      margin-bottom: 28px;
+    }
+
+    .upload-area {
+      border: 2.5px dashed var(--border);
+      border-radius: 20px;
+      padding: 48px 32px;
+      text-align: center;
+      background: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .upload-area:hover, .upload-area.dragover {
+      border-color: var(--saffron);
+      background: var(--saffron-pale);
+    }
+
+    .upload-icon { font-size: 3rem; margin-bottom: 12px; }
+    .upload-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .upload-sub { color: var(--muted); font-size: 0.9rem; }
+
+    .upload-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 28px;
+      background: var(--saffron);
+      color: white;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    .upload-btn:hover { background: var(--saffron-light); transform: translateY(-1px); }
+
+    #fileInput { display: none; }
+
+    /* UPLOADED STATE */
+    .file-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: white;
+      border: 1.5px solid var(--green);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+
+    .file-icon {
+      width: 48px;
+      height: 48px;
+      background: #E8F5E9;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .file-info h4 { font-weight: 600; font-size: 0.95rem; color: var(--dark); }
+    .file-info p { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    .reset-btn {
+      margin-left: auto;
+      padding: 8px 16px;
+      background: #FFF0F0;
+      border: 1px solid #FFD0D0;
+      color: #CC0000;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .reset-btn:hover { background: #FFD0D0; }
+
+    /* ACTION BUTTONS */
+    .action-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-summarize {
+      background: linear-gradient(135deg, var(--saffron), var(--saffron-light));
+      color: white;
+      box-shadow: 0 4px 16px rgba(255,107,0,0.3);
+    }
+    .btn-summarize:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,107,0,0.4); }
+
+    .btn-audio {
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      color: white;
+      box-shadow: 0 4px 16px rgba(0,0,128,0.2);
+    }
+    .btn-audio:hover { transform: translateY(-2px); }
+
+    .btn-clear {
+      background: var(--sand);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-clear:hover { background: var(--border); }
+
+    .action-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* LOADER */
+    .loader {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 32px;
+      color: var(--muted);
+    }
+
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid var(--border);
+      border-top-color: var(--saffron);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* SUMMARY OUTPUT */
+    .summary-box {
+      background: white;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 24px;
+      animation: fadeUp 0.4s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .summary-header {
+      background: linear-gradient(135deg, var(--saffron-pale), white);
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .summary-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .summary-body {
+      padding: 24px;
+      line-height: 1.8;
+      font-size: 0.95rem;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .summary-body strong { color: var(--dark); }
+
+    /* AUDIO PLAYER */
+    .audio-box {
+      background: linear-gradient(135deg, #EEF2FF, white);
+      border: 1px solid #C7D2FE;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .audio-box audio { flex: 1; height: 40px; }
+    .audio-label { font-size: 0.88rem; color: var(--blue); font-weight: 600; white-space: nowrap; }
+
+    /* CHAT SECTION */
+    .chat-section {
+      background: white;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, #E8F5E9, white);
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chat-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .chat-header p { font-size: 0.83rem; color: var(--muted); margin-top: 2px; }
+
+    .chat-messages {
+      padding: 20px;
+      max-height: 380px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      animation: fadeUp 0.3s ease;
+    }
+
+    .msg-user {
+      background: var(--saffron);
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-bot {
+      background: var(--sand);
+      color: var(--text);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+      white-space: pre-wrap;
+    }
+
+    .msg-empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 32px;
+      align-self: center;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 10px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--cream);
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      background: white;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .chat-input:focus { border-color: var(--saffron); }
+    .chat-input::placeholder { color: var(--muted); }
+
+    .send-btn {
+      padding: 12px 20px;
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 1rem;
+    }
+    .send-btn:hover { background: var(--green-light); }
+    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* QUICK QUESTIONS */
+    .quick-q {
+      padding: 0 20px 16px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quick-q-btn {
+      padding: 6px 12px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .quick-q-btn:hover { border-color: var(--green); color: var(--green); background: #E8F5E9; }
+
+    /* PRELOADED SCHEMES */
+    .schemes-section { margin-bottom: 28px; }
+    .schemes-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 14px;
+    }
+
+    .schemes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .scheme-card {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .scheme-card:hover {
+      border-color: var(--saffron);
+      box-shadow: 0 4px 16px rgba(255,107,0,0.15);
+      transform: translateY(-2px);
+    }
+
+    .scheme-emoji { font-size: 2rem; margin-bottom: 8px; }
+    .scheme-name { font-weight: 700; font-size: 0.88rem; color: var(--dark); margin-bottom: 4px; }
+    .scheme-desc { font-size: 0.78rem; color: var(--muted); }
+    .scheme-cat {
+      margin-top: 8px;
+      display: inline-block;
+      padding: 3px 10px;
+      background: var(--saffron-pale);
+      color: var(--saffron);
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--dark);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      z-index: 1000;
+      animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.5s forwards;
+      box-shadow: var(--shadow-lg);
+    }
+    @keyframes slideIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes fadeOut {
+      to { opacity: 0; transform: translateY(10px); }
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .header-text h1 { font-size: 1.5rem; }
+      .action-row { flex-direction: column; }
+      .action-btn { min-width: auto; }
+      .schemes-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="tricolor-bar"></div>
+<header>
+  <div class="header-inner">
+    <div class="header-logo">🏛️</div>
+    <div class="header-text">
+      <h1>PolicyExplain</h1>
+      <p>Government Schemes Made Simple — in Your Language</p>
+    </div>
+  </div>
+</header>
+<div class="tricolor-bar"></div>
+
+<div class="container">
+
+  <!-- LANGUAGE SELECTOR -->
+  <div class="lang-bar">
+    <label>🌐 Language:</label>
+    <div id="langBtns"></div>
+  </div>
+
+  <!-- FILE UPLOAD -->
+  <div class="upload-section">
+    <div id="uploadArea" class="upload-area" onclick="document.getElementById('fileInput').click()"
+         ondragover="event.preventDefault(); this.classList.add('dragover')"
+         ondragleave="this.classList.remove('dragover')"
+         ondrop="handleDrop(event)">
+      <div class="upload-icon">📄</div>
+      <div class="upload-title">Upload Government Scheme PDF</div>
+      <div class="upload-sub">Drag & drop or click to browse • Any government policy/scheme PDF</div>
+      <button class="upload-btn" onclick="event.stopPropagation(); document.getElementById('fileInput').click()">
+        Choose PDF File
+      </button>
+    </div>
+    <input type="file" id="fileInput" accept=".pdf" onchange="handleFileUpload(event)" />
+    <div id="fileCard" style="display:none" class="file-card">
+      <div class="file-icon">📋</div>
+      <div class="file-info">
+        <h4 id="fileName">—</h4>
+        <p id="fileStatus">Processing...</p>
+      </div>
+      <button class="reset-btn" onclick="resetAll()">✕ Remove</button>
+    </div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="action-row" id="actionRow" style="display:none">
+    <button class="action-btn btn-summarize" onclick="summarize()">
+      📋 Explain This Scheme
+    </button>
+    <button class="action-btn btn-audio" id="audioBtn" onclick="generateAudio()" disabled>
+      🔊 Listen in My Language
+    </button>
+    <button class="action-btn btn-clear" onclick="clearOutput()">
+      🗑️ Clear
+    </button>
+  </div>
+
+  <!-- LOADER -->
+  <div id="loader" style="display:none" class="loader">
+    <div class="spinner"></div>
+    <span>Gemini is reading the policy document...</span>
+  </div>
+
+  <!-- SUMMARY OUTPUT -->
+  <div id="summaryBox" class="summary-box" style="display:none">
+    <div class="summary-header">
+      <h3>📋 Policy Summary</h3>
+      <span id="summaryLang" style="font-size:0.78rem; color:var(--muted); background:var(--sand); padding:4px 10px; border-radius:20px;"></span>
+    </div>
+    <div id="summaryBody" class="summary-body"></div>
+  </div>
+
+  <!-- AUDIO PLAYER -->
+  <div id="audioBox" style="display:none" class="audio-box">
+    <span class="audio-label">🔊 Audio Summary</span>
+    <audio id="audioPlayer" controls></audio>
+  </div>
+
+  <!-- CHAT SECTION -->
+  <div id="chatSection" class="chat-section" style="display:none">
+    <div class="chat-header">
+      <h3>💬 Ask Any Question About This Scheme</h3>
+      <p>Example: "Am I eligible?" or "How do I apply?" or "What documents do I need?"</p>
+    </div>
+    <div class="quick-q" id="quickQ">
+      <button class="quick-q-btn" onclick="askQuick('Am I eligible for this scheme?')">Am I eligible?</button>
+      <button class="quick-q-btn" onclick="askQuick('What documents do I need to apply?')">Documents needed?</button>
+      <button class="quick-q-btn" onclick="askQuick('How much money will I get?')">How much benefit?</button>
+      <button class="quick-q-btn" onclick="askQuick('Where do I go to apply?')">Where to apply?</button>
+      <button class="quick-q-btn" onclick="askQuick('What is the last date to apply?')">Deadline?</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg-empty">Ask me anything about this scheme! I'll answer in <span id="chatLangDisplay">English</span> 🙏</div>
+    </div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="chatInput" placeholder="Type your question here..."
+             onkeypress="if(event.key==='Enter') sendMessage()" />
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()">Send ↑</button>
+    </div>
+  </div>
+
+  <!-- PRELOADED SCHEMES -->
+  <div id="schemesSection" class="schemes-section">
+    <div class="schemes-title">🏛️ Popular Government Schemes</div>
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:14px;">
+      Upload the PDF of any scheme above, or click a scheme below to load a demo summary.
+    </p>
+    <div class="schemes-grid" id="schemesGrid"></div>
+  </div>
+
+</div>
+
+<footer>
+  Built with ❤️ using <strong>Google Gemini 1.5</strong> • PolicyExplain — Tech For Good
+</footer>
+
+<script>
+  // ── CONFIG ──────────────────────────────────────────
+  const API_BASE = "http://localhost:8000";  // Change to your deployed backend URL
+
+  const LANGUAGES = [
+    "English", "Hindi", "Tamil", "Telugu",
+    "Kannada", "Bengali", "Marathi", "Gujarati", "Malayalam", "Punjabi"
+  ];
+
+  const DEMO_SCHEMES = {
+    "PM Kisan Samman Nidhi": {
+      emoji: "🌾",
+      summary: `📋 **Scheme Name & Overview**
+PM Kisan Samman Nidhi is a central government scheme that gives ₹6,000 per year to small and marginal farmers across India. This money is sent directly to the farmer's bank account in 3 installments of ₹2,000 each.
+
+✅ **Who Can Apply (Eligibility)**
+• Must be a farmer who owns agricultural land
+• The land should be in your name (or family's name)
+• Family means husband, wife, and children under 18
+• Small and marginal farmers with limited land holdings
+• All states and union territories are covered
+
+❌ **Who CANNOT Apply**
+• Government employees (Class I, II, III)
+• Retired employees getting ₹10,000+ monthly pension
+• Income tax payers
+• Doctors, engineers, lawyers, CAs (professionals)
+• Sitting or former MPs/MLAs/Ministers
+
+💰 **What Benefits You Get**
+• ₹6,000 per year (₹2,000 every 4 months)
+• Money sent directly to your bank account (DBT)
+• No middleman, no agent needed
+
+📝 **How To Apply**
+1. Visit your local Common Service Centre (CSC) or Gram Panchayat office
+2. Carry your Aadhaar card, land records (Khasra/Khatauni), and bank passbook
+3. Fill the PM Kisan registration form
+4. Your Aadhaar will be verified and linked
+5. After verification, money will start coming to your account
+
+📅 **Payment Schedule**
+• April to July (1st installment)
+• August to November (2nd installment)
+• December to March (3rd installment)
+
+📞 **Where To Get Help**
+• Helpline: 155261 or 1800-115-526 (Toll Free)
+• Website: pmkisan.gov.in
+• Your nearest Gram Panchayat or CSC center
+
+⚠️ **Common Mistakes To Avoid**
+• Do NOT pay any agent or middleman — registration is FREE
+• Make sure your Aadhaar is linked to your bank account
+• Land records must be updated in your name`,
+      category: "Agriculture"
+    },
+    "Ayushman Bharat": {
+      emoji: "🏥",
+      summary: `📋 **Scheme Name & Overview**
+Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (PM-JAY) is India's largest health insurance scheme. It provides free health coverage of ₹5 lakh per year to poor and vulnerable families for hospital treatment.
+
+✅ **Who Can Apply (Eligibility)**
+• Families listed in SECC (Socio-Economic Caste Census) 2011 data
+• Rural families: those with no proper house, daily wage workers, SC/ST families, manual scavengers, beggars, bonded laborers
+• Urban families: rag pickers, domestic workers, street vendors, construction workers, etc.
+• No age limit — covers entire family
+
+💰 **What Benefits You Get**
+• ₹5 lakh health cover per family per year
+• Covers pre-existing diseases from Day 1
+• Cashless treatment at empanelled hospitals
+• Covers surgery, medicines, tests, ICU, etc.
+• Covers 1,500+ medical procedures
+• No cap on family size
+
+📝 **How To Apply / Check Eligibility**
+1. Call 14555 or visit pmjay.gov.in to check if your family is eligible
+2. Visit nearest Common Service Centre or empanelled hospital
+3. Carry your Aadhaar card and ration card
+4. Get your Ayushman card (golden card) made — it's FREE
+
+📅 **Important**
+• No enrollment deadline — check eligibility anytime
+• Card is valid for life once issued
+
+📞 **Where To Get Help**
+• Toll-Free Helpline: 14555
+• Website: pmjay.gov.in
+• District Health Office or empanelled hospital
+
+⚠️ **Common Mistakes To Avoid**
+• Card is completely FREE — do NOT pay anyone for it
+• Treatment must be at empanelled (listed) hospitals only
+• Show your Ayushman card BEFORE starting treatment`,
+      category: "Health"
+    }
+  };
+
+  // ── STATE ────────────────────────────────────────────
+  let selectedLang = "English";
+  let sessionId = null;
+  let currentSummary = "";
+  let isLoading = false;
+
+  // ── INIT ─────────────────────────────────────────────
+  document.addEventListener("DOMContentLoaded", () => {
+    renderLangButtons();
+    renderSchemes();
+  });
+
+  function renderLangButtons() {
+    const container = document.getElementById("langBtns");
+    container.style.display = "flex";
+    container.style.flexWrap = "wrap";
+    container.style.gap = "8px";
+    container.innerHTML = LANGUAGES.map(lang => `
+      <button class="lang-btn ${lang === selectedLang ? 'active' : ''}"
+              onclick="selectLang('${lang}')">${lang}</button>
+    `).join('');
+  }
+
+  function selectLang(lang) {
+    selectedLang = lang;
+    renderLangButtons();
+    document.getElementById("chatLangDisplay").textContent = lang;
+  }
+
+  function renderSchemes() {
+    const grid = document.getElementById("schemesGrid");
+    const schemes = [
+      { name: "PM Kisan Samman Nidhi", emoji: "🌾", desc: "₹6,000/year for farmers", cat: "Agriculture" },
+      { name: "Ayushman Bharat", emoji: "🏥", desc: "₹5 lakh health insurance", cat: "Health" },
+      { name: "MGNREGA", emoji: "👷", desc: "100 days guaranteed work", cat: "Employment" },
+      { name: "PM Ujjwala Yojana", emoji: "🔥", desc: "Free LPG for BPL women", cat: "Energy" },
+      { name: "Sukanya Samriddhi", emoji: "👧", desc: "Savings for girl child", cat: "Education" },
+    ];
+
+    grid.innerHTML = schemes.map(s => `
+      <div class="scheme-card" onclick="loadDemoScheme('${s.name}')">
+        <div class="scheme-emoji">${s.emoji}</div>
+        <div class="scheme-name">${s.name}</div>
+        <div class="scheme-desc">${s.desc}</div>
+        <span class="scheme-cat">${s.cat}</span>
+      </div>
+    `).join('');
+  }
+
+  // ── FILE UPLOAD ──────────────────────────────────────
+  function handleDrop(event) {
+    event.preventDefault();
+    document.getElementById("uploadArea").classList.remove("dragover");
+    const file = event.dataTransfer.files[0];
+    if (file && file.type === "application/pdf") {
+      uploadFile(file);
+    } else {
+      showToast("Please drop a PDF file!");
+    }
+  }
+
+  function handleFileUpload(event) {
+    const file = event.target.files[0];
+    if (file) uploadFile(file);
+  }
+
+  async function uploadFile(file) {
+    document.getElementById("uploadArea").style.display = "none";
+    document.getElementById("fileCard").style.display = "flex";
+    document.getElementById("fileName").textContent = file.name;
+    document.getElementById("fileStatus").textContent = "Uploading...";
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+      const res = await fetch(`${API_BASE}/upload`, {
+        method: "POST",
+        body: formData,
+      });
+      const data = await res.json();
+
+      if (!res.ok) throw new Error(data.detail || "Upload failed");
+
+      sessionId = data.session_id;
+      document.getElementById("fileStatus").textContent =
+        `✅ Ready — ${data.characters.toLocaleString()} characters extracted`;
+      document.getElementById("actionRow").style.display = "flex";
+      document.getElementById("schemesSection").style.display = "none";
+      showToast("PDF uploaded successfully!");
+
+    } catch (err) {
+      document.getElementById("fileStatus").textContent = "❌ Upload failed — " + err.message;
+      showToast("Error: " + err.message);
+    }
+  }
+
+  // ── SUMMARIZE ────────────────────────────────────────
+  async function summarize() {
+    if (!sessionId || isLoading) return;
+    setLoading(true);
+    clearOutput();
+
+    try {
+      const res = await fetch(`${API_BASE}/summarize`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_id: sessionId, language: selectedLang }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail);
+
+      currentSummary = data.summary;
+      showSummary(data.summary, selectedLang);
+      document.getElementById("audioBtn").disabled = false;
+      document.getElementById("chatSection").style.display = "block";
+      showToast("Summary ready!");
+
+    } catch (err) {
+      showToast("Error: " + err.message);
+    }
+    setLoading(false);
+  }
+
+  function showSummary(text, lang) {
+    document.getElementById("summaryBox").style.display = "block";
+    document.getElementById("summaryLang").textContent = "🌐 " + lang;
+
+    // Format markdown-ish text
+    const formatted = text
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/^(#{1,3})\s(.+)/gm, '<strong>$2</strong>')
+      .replace(/\n/g, '<br>');
+
+    document.getElementById("summaryBody").innerHTML = formatted;
+    document.getElementById("summaryBox").scrollIntoView({ behavior: "smooth" });
+  }
+
+  // ── AUDIO ────────────────────────────────────────────
+  async function generateAudio() {
+    if (!currentSummary || isLoading) return;
+    setLoading(true);
+
+    try {
+      const res = await fetch(`${API_BASE}/audio`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: currentSummary, language: selectedLang }),
+      });
+
+      if (!res.ok) throw new Error("Audio generation failed");
+
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const player = document.getElementById("audioPlayer");
+      player.src = url;
+      document.getElementById("audioBox").style.display = "flex";
+      player.play();
+      showToast("Audio ready! 🔊");
+
+    } catch (err) {
+      showToast("Audio error: " + err.message);
+    }
+    setLoading(false);
+  }
+
+  // ── CHAT ─────────────────────────────────────────────
+  function askQuick(question) {
+    document.getElementById("chatInput").value = question;
+    sendMessage();
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById("chatInput");
+    const question = input.value.trim();
+    if (!question || !sessionId || isLoading) return;
+
+    input.value = "";
+    appendMessage(question, "user");
+    document.getElementById("sendBtn").disabled = true;
+
+    try {
+      const res = await fetch(`${API_BASE}/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          session_id: sessionId,
+          question,
+          language: selectedLang,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail);
+      appendMessage(data.answer, "bot");
+
+    } catch (err) {
+      appendMessage("Sorry, I couldn't answer that. Please try again.", "bot");
+    }
+    document.getElementById("sendBtn").disabled = false;
+  }
+
+  function appendMessage(text, type) {
+    const container = document.getElementById("chatMessages");
+    const emptyMsg = container.querySelector(".msg-empty");
+    if (emptyMsg) emptyMsg.remove();
+
+    const div = document.createElement("div");
+    div.className = `msg msg-${type}`;
+    div.innerHTML = type === "bot"
+      ? text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>')
+      : text;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  // ── DEMO SCHEME ──────────────────────────────────────
+  function loadDemoScheme(name) {
+    const scheme = DEMO_SCHEMES[name];
+    if (!scheme) {
+      showToast("Upload the PDF to get real AI-powered analysis!");
+      return;
+    }
+
+    document.getElementById("schemesSection").style.display = "none";
+    document.getElementById("uploadArea").style.display = "none";
+    document.getElementById("fileCard").style.display = "flex";
+    document.getElementById("fileName").textContent = name + " (Demo)";
+    document.getElementById("fileStatus").textContent = "✅ Demo mode — Upload PDF for full AI analysis";
+    document.getElementById("actionRow").style.display = "none";
+
+    currentSummary = scheme.summary;
+    showSummary(scheme.summary, "English");
+    document.getElementById("audioBtn").disabled = false;
+    document.getElementById("chatSection").style.display = "block";
+
+    // Mock session for demo
+    sessionId = "demo_" + name;
+
+    showToast(`Loaded ${scheme.emoji} ${name} demo!`);
+  }
+
+  // ── HELPERS ──────────────────────────────────────────
+  function resetAll() {
+    sessionId = null;
+    currentSummary = "";
+    document.getElementById("uploadArea").style.display = "block";
+    document.getElementById("fileCard").style.display = "none";
+    document.getElementById("actionRow").style.display = "none";
+    document.getElementById("fileInput").value = "";
+    document.getElementById("schemesSection").style.display = "block";
+    clearOutput();
+  }
+
+  function clearOutput() {
+    document.getElementById("summaryBox").style.display = "none";
+    document.getElementById("audioBox").style.display = "none";
+    document.getElementById("chatSection").style.display = "none";
+    document.getElementById("chatMessages").innerHTML =
+      `<div class="msg-empty">Ask me anything about this scheme! I'll answer in <span id="chatLangDisplay">${selectedLang}</span> 🙏</div>`;
+    currentSummary = "";
+    document.getElementById("audioBtn").disabled = true;
+  }
+
+  function setLoading(state) {
+    isLoading = state;
+    document.getElementById("loader").style.display = state ? "flex" : "none";
+    document.querySelectorAll(".action-btn").forEach(btn => btn.disabled = state);
+  }
+
+  function showToast(msg) {
+    const existing = document.querySelector(".toast");
+    if (existing) existing.remove();
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.textContent = msg;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3200);
+  }
+</script>
+</body>
+</html>

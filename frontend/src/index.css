@@ -1,0 +1,34 @@
+:root {
+  --saffron: #FF6B00;
+  --saffron-light: #FF8C38;
+  --saffron-pale: #FFF3E8;
+  --green: #138808;
+  --green-light: #1AAE0A;
+  --blue: #000080;
+  --cream: #FFFDF7;
+  --sand: #F5EDD8;
+  --dark: #1A1209;
+  --text: #2D2410;
+  --muted: #7A6A50;
+  --border: #E8D9C0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.fade-up { animation: fadeUp 0.4s ease; }
